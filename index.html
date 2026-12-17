@@ -14,10 +14,9 @@
     .label { margin: 0 0 16px; color: #27765d; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     h1 { margin: 0 0 14px; font-size: clamp(28px, 7vw, 36px); line-height: 1.15; letter-spacing: -.04em; }
     .description { margin: 0 0 26px; color: #60766c; font-size: 15px; line-height: 1.7; }
-    .download { display: block; padding: 16px; border-radius: 10px; background: #17664e; color: white; text-align: center; text-decoration: none; font-weight: 600; transition: background .2s, transform .2s; }
+    .download { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px; border-radius: 10px; background: #17664e; color: white; text-align: center; text-decoration: none; font-weight: 600; transition: background .2s, transform .2s; }
     .download:hover { background: #10523e; transform: translateY(-2px); }
     .download:focus-visible { outline: 3px solid #66b799; outline-offset: 4px; }
-    .detail { margin: 14px 0 0; color: #7b8c83; font-size: 12px; text-align: center; }
     @keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   </style>
@@ -27,8 +26,7 @@
     <p class="label">Windows installer</p>
     <h1>HMIS Med Auto</h1>
     <p class="description">Download HMIS Med Auto for your Windows PC and follow the setup instructions to get started.</p>
-    <a class="download" href="HMIS-Med-Auto-Setup.exe" download="HMIS-Med-Auto-Setup.exe">Download for Windows &darr;</a>
-    <p class="detail">EXE installer · Per-user setup</p>
+    <a class="download" href="HMIS-Med-Auto-Setup.exe" download="HMIS-Med-Auto-Setup.exe">Download for Windows <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
   </main>
 </body>
 </html>
