@@ -1,26 +1,43 @@
-# HMIS Med Auto — Official Windows Release
+# 💊 HMIS Med Auto — Official Releases & Updates
 
-This repository publishes the **HMIS Med Auto** Windows installer. The stable installer, [`HMIS-Med-Auto-Setup.exe`](HMIS-Med-Auto-Setup.exe), is the only release package offered here. See the [GitHub Pages download page](https://testgcahm.github.io/ahm-hmis-med-auto-releases/) for the current version.
+> Public release distribution hub, live update metadata, and 1-click auto-updater packages for the **HMIS Med Auto** browser extension.
 
-## Install on Windows
+---
 
-1. Download `HMIS-Med-Auto-Setup.exe` from the [release page](https://testgcahm.github.io/ahm-hmis-med-auto-releases/).
-2. Run the installer and review/follow its prompts. It installs the native host for the current Windows user; it is not a signed installer.
-3. In Chrome, open `chrome://extensions` and enable **Developer mode**.
-4. Choose **Load unpacked** and select the HMIS Med Auto extension directory available to you. The extension must be loaded by the user in Chrome; this installer does not silently install or register it. This release repository does not publish the unpacked extension directory, so obtain it from your organization or its approved source.
+## 📦 Download Packages
 
-Windows may display a security warning because the installer is unsigned. Do not disable Windows security or bypass a warning. If you cannot verify or proceed with the installer, stop and contact your organization or the publisher.
+| Channel | Version | Direct Download | Auto-Updater Script |
+| :--- | :--- | :--- | :--- |
+| 🟢 **Stable** | `v2.0.42` | [⬇️ `extension.zip`](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/extension.zip) | [⚡ `update.bat`](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/update.bat) |
+| 🟡 **Beta** | `v2.0.42-beta` | [⬇️ `beta.zip`](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/beta.zip) | [⚡ `update.bat`](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/update.bat) |
 
-## Updates
+- 🌐 **Web Update Portal (GitHub Pages)**: [https://testgcahm.github.io/ahm-hmis-med-auto-releases/](https://testgcahm.github.io/ahm-hmis-med-auto-releases/)
+- 📄 **Live Version Metadata**: [`version.json`](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/version.json)
 
-To update the per-user native host, download the current `HMIS-Med-Auto-Setup.exe` from the [release page](https://testgcahm.github.io/ahm-hmis-med-auto-releases/) and run it yourself, reviewing its prompts. This repository does not distribute Chrome extension update files. Obtain an updated unpacked extension directory from your organization or its approved source, update/select that directory through your organization's instructions, then use **Reload** at `chrome://extensions`.
+---
 
-The native host currently responds only to a ping and starts on demand. It does not transfer extension files or run hidden background startup tasks. The installer is per-user; do not run it with elevated privileges unless your organization specifically requires and verifies that action.
+## ⚡ 1-Click Update (Recommended)
 
-## Release metadata
+1. Download [`update.bat`](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/update.bat).
+2. Double-click to run **`update.bat`**.
+3. It automatically:
+   - Scans installed extensions across **Chrome, Edge, Brave, Vivaldi, and Opera**.
+   - Downloads the latest verified release package.
+   - Refreshes the files in your installation folder.
+   - Signals the extension to reload in memory instantly.
 
-The current stable version and release date are published in [`version.json`](version.json).
+---
 
-## License
+## 🛠️ First-Time Manual Installation
+
+1. Download [`extension.zip`](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/extension.zip) (or [`beta.zip`](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/beta.zip)).
+2. Extract the archive into a permanent folder (e.g. `C:\Users\<user>\Documents\HMIS-Extension`).
+3. Open your browser to `chrome://extensions`.
+4. Enable **Developer mode** toggle in the top right corner.
+5. Click **Load unpacked** and select your extracted folder.
+
+---
+
+## 📜 License
 
 Proprietary Release License. Copyright © 2026 HMIS Med Auto. All rights reserved. See [`LICENSE`](LICENSE) for details.
