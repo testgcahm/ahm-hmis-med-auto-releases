@@ -2,6 +2,7 @@
   "version": "2.0.42",
   "versionName": "2.0.42",
   "releaseDate": "2026-12-17",
+  "updatedDate": "2026-12-17",
   "minExtensionVersion": "1.0.0",
   "changelog": [
     "📄 Order Slips: Fetch combined slips concurrently and reject incomplete or invalid patient slips.",
