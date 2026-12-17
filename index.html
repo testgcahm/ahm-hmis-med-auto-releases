@@ -4,73 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f7f5">
-  <meta name="description" content="Download the HMIS Med Auto Windows installer and get started with the native host for your Chrome extension.">
+  <meta name="description" content="Download the HMIS Med Auto Windows installer.">
   <title>HMIS Med Auto — Download for Windows</title>
   <style>
     :root { color-scheme: light; font-family: "Segoe UI", system-ui, sans-serif; color: #18372d; background: #f3f7f5; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; padding: 32px 22px; background: radial-gradient(ellipse at 85% 0%, #dcefe4, transparent 55%), #f3f7f5; }
-    .page { max-width: 940px; margin: 0 auto; }
-    header { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
-    .mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #17664e; color: white; font-size: 24px; font-weight: 400; }
-    main { margin: 64px 0 32px; }
-    .hero { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 48px; animation: enter .7s ease both; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; color: #27765d; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-    .dot { width: 7px; height: 7px; background: #278362; border-radius: 50%; animation: glow 3s ease-in-out infinite; }
-    h1 { margin: 0 0 20px; font-size: clamp(40px, 6vw, 62px); line-height: 1.06; letter-spacing: -.055em; }
-    h1 span { color: #27765d; }
-    .intro { margin: 0; max-width: 44ch; font-size: 17px; line-height: 1.75; color: #60766c; }
-    .card { position: relative; overflow: hidden; padding: 32px; background: #fff; border: 1px solid #dce8e1; border-radius: 22px; box-shadow: 0 20px 60px #173d2910; }
-    .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #17664e, #a0d9b7); }
-    .icon { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 24px; border-radius: 15px; background: #edf6f0; color: #17664e; }
-    h2 { margin: 0 0 10px; font-size: 23px; letter-spacing: -.025em; }
-    .card p { margin: 0 0 24px; color: #60766c; font-size: 14px; line-height: 1.7; }
-    .download { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 16px; border-radius: 11px; background: #17664e; color: #fff; text-decoration: none; font-weight: 600; transition: background .2s, transform .2s, box-shadow .2s; }
-    .download:hover { background: #10523e; transform: translateY(-2px); box-shadow: 0 8px 20px #17664e26; }
-    .download:focus-visible, footer a:focus-visible { outline: 3px solid #66b799; outline-offset: 4px; }
-    .arrow { transition: transform .2s; }
-    .download:hover .arrow { transform: translateY(3px); }
-    .card .filename { margin: 12px 0 0; font-size: 11px; text-align: center; overflow-wrap: anywhere; color: #7b8c83; }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin: 58px 0 0; padding: 30px 0 0; border-top: 1px solid #d9e5dd; list-style: none; }
-    .steps li { animation: enter .7s ease both; }
-    .steps li:nth-child(2) { animation-delay: .1s; }
-    .steps li:nth-child(3) { animation-delay: .2s; }
-    .number { display: block; margin-bottom: 12px; color: #388268; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
-    h3 { margin: 0 0 8px; font-size: 16px; }
-    .steps p { margin: 0; color: #60766c; font-size: 13px; line-height: 1.75; }
-    footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid #d9e5dd; color: #73857a; font-size: 12px; line-height: 1.8; }
-    footer a { color: #27765d; text-underline-offset: 3px; }
-    @keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 #27836200; } 50% { box-shadow: 0 0 0 5px #27836215; } }
-    @media (max-width: 680px) { main { margin-top: 40px; } .hero { grid-template-columns: 1fr; gap: 28px; } .steps { grid-template-columns: 1fr; gap: 24px; margin-top: 36px; } .card { padding: 26px; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    body { margin: 0; min-height: 100vh; min-height: 100svh; padding: 24px; display: grid; place-items: center; background: radial-gradient(ellipse at top right, #e0efe6, transparent 60%), #f3f7f5; }
+    main { width: 100%; max-width: 460px; padding: 38px 30px; background: #fff; border: 1px solid #dce8e1; border-radius: 20px; box-shadow: 0 16px 48px #173d2910; animation: enter .55s ease both; }
+    .label { margin: 0 0 16px; color: #27765d; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0 0 14px; font-size: clamp(28px, 7vw, 36px); line-height: 1.15; letter-spacing: -.04em; }
+    .description { margin: 0 0 26px; color: #60766c; font-size: 15px; line-height: 1.7; }
+    .download { display: block; padding: 16px; border-radius: 10px; background: #17664e; color: white; text-align: center; text-decoration: none; font-weight: 600; transition: background .2s, transform .2s; }
+    .download:hover { background: #10523e; transform: translateY(-2px); }
+    .download:focus-visible { outline: 3px solid #66b799; outline-offset: 4px; }
+    .detail { margin: 14px 0 0; color: #7b8c83; font-size: 12px; text-align: center; }
+    @keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
-  <div class="page">
-    <header><span class="mark" aria-hidden="true">+</span> HMIS Med Auto</header>
-    <main>
-      <section class="hero" aria-labelledby="title">
-        <div>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Windows release</p>
-          <h1 id="title">HMIS Med Auto.<br><span>Start here.</span></h1>
-          <p class="intro">Set up the Windows side of HMIS Med Auto. This installer adds the native host for your Chrome extension to your Windows user account.</p>
-        </div>
-        <div class="card">
-          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></div>
-          <h2>Get HMIS Med Auto</h2>
-          <p>Download the Windows installer, then follow the setup prompts to install the native host.</p>
-          <a class="download" href="HMIS-Med-Auto-Setup.exe" download="HMIS-Med-Auto-Setup.exe">Download for Windows <span class="arrow" aria-hidden="true">↓</span></a>
-          <p class="filename">HMIS-Med-Auto-Setup.exe · Per-user setup</p>
-        </div>
-      </section>
-      <ol class="steps" aria-label="Getting started">
-        <li><span class="number" aria-hidden="true">01 / DOWNLOAD</span><h3>Save the installer</h3><p>Download the EXE to your Windows PC using the button above.</p></li>
-        <li><span class="number" aria-hidden="true">02 / INSTALL</span><h3>Set up your native host</h3><p>Run the installer and review its prompts. Setup applies to your Windows user account.</p></li>
-        <li><span class="number" aria-hidden="true">03 / CONNECT</span><h3>Add your Chrome extension</h3><p>The extension is separate. Obtain it from your organization or approved source and follow their setup instructions.</p></li>
-      </ol>
-    </main>
-    <footer>This installer is unsigned. If Windows displays a warning and you cannot verify the file, contact your organization before proceeding. <a href="https://github.com/testgcahm/ahm-hmis-med-auto-releases#install-on-windows">Setup details ↗</a></footer>
-  </div>
+  <main>
+    <p class="label">Windows installer</p>
+    <h1>HMIS Med Auto</h1>
+    <p class="description">Install the HMIS Med Auto native host on your Windows PC. The Chrome extension is set up separately.</p>
+    <a class="download" href="HMIS-Med-Auto-Setup.exe" download="HMIS-Med-Auto-Setup.exe">Download for Windows &darr;</a>
+    <p class="detail">EXE installer · Per-user setup</p>
+  </main>
 </body>
 </html>
