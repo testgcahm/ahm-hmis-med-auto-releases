@@ -3,9 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f6">
   <title>Download HMIS Med Auto</title>
+  <style>
+    :root { color-scheme: light; font-family: "Segoe UI", system-ui, sans-serif; color: #172d27; background: #f4f7f6; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; min-height: 100svh; margin: 0; padding: 24px; display: grid; place-items: center; }
+    main { width: 100%; max-width: 440px; padding: 40px 32px; background: white; border: 1px solid #e0e9e5; border-radius: 20px; box-shadow: 0 16px 48px #173d2910; }
+    .label { margin: 0 0 14px; color: #27765d; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    h1 { margin: 0 0 12px; font-size: clamp(28px, 7vw, 34px); letter-spacing: -.04em; line-height: 1.15; }
+    .description { margin: 0 0 28px; color: #62726c; font-size: 15px; line-height: 1.6; }
+    .download { display: block; padding: 15px 20px; border-radius: 10px; background: #17664e; color: white; text-align: center; text-decoration: none; font-weight: 600; }
+    .download:hover { background: #10523e; }
+    .download:focus-visible { outline: 3px solid #66b799; outline-offset: 4px; }
+    .detail { margin: 14px 0 0; color: #75817c; font-size: 12px; text-align: center; overflow-wrap: anywhere; }
+    @media (max-width: 360px) { main { padding: 30px 22px; } }
+  </style>
 </head>
 <body>
-  <a href="HMIS-Med-Auto-Setup.exe" download="HMIS-Med-Auto-Setup.exe">Download HMIS-Med-Auto-Setup.exe</a>
+  <main>
+    <p class="label">Windows installer</p>
+    <h1>HMIS Med Auto</h1>
+    <p class="description">Download the installer to get started on your Windows PC.</p>
+    <a class="download" href="HMIS-Med-Auto-Setup.exe" download="HMIS-Med-Auto-Setup.exe">Download for Windows &darr;</a>
+    <p class="detail">HMIS-Med-Auto-Setup.exe</p>
+  </main>
 </body>
 </html>
