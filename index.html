@@ -488,30 +488,16 @@
         <span class="btn-tag" id="tag-stable">v2.0.42</span>
       </a>
 
-      <a href="beta.zip" download="beta.zip" class="btn btn-secondary" id="btn-beta">
-        <div class="btn-content">
-          <span class="btn-title">Download Beta Release</span>
-          <span class="btn-desc">Latest features & fast updates</span>
-        </div>
 
-        <span class="btn-tag" id="tag-beta">v2.0.42-beta</span>
-      </a>
 
-      <a href="update.bat" download="update.bat" class="btn btn-updater" id="btn-updater">
-        <div class="btn-content">
-          <span class="btn-title">Download Auto-Updater</span>
-          <span class="btn-desc">1-click automated update script</span>
-        </div>
 
-        <span class="btn-tag">BAT</span>
-      </a>
 
     </div>
 
     <div class="footer-meta">
       <div>
         Release Date:
-        <strong id="release-date" style="color: #cbd5e1;">2026-12-17</strong>
+        <strong id="release-date" style="color: #cbd5e1;">2026-11-22</strong>
       </div>
 
       <div style="margin-top: 4px;">
@@ -576,9 +562,6 @@
         const stable =
           data.versionName || data.version;
 
-        const beta =
-          data.betaVersionName || data.betaVersion;
-
         if (stable) {
           const tagStable = document.getElementById('tag-stable');
           const badgeVer = document.getElementById('badge-version');
@@ -586,10 +569,6 @@
           if (badgeVer) badgeVer.textContent = 'v' + stable;
         }
 
-        if (beta) {
-          const tagBeta = document.getElementById('tag-beta');
-          if (tagBeta) tagBeta.textContent = 'v' + beta;
-        }
 
         if (data.releaseDate) {
           const relDate = document.getElementById('release-date');
@@ -597,38 +576,11 @@
         }
 
         const btnStable = document.getElementById('btn-stable');
-        const btnBeta = document.getElementById('btn-beta');
-        const btnUpdater = document.getElementById('btn-updater');
 
         if (btnStable) {
           btnStable.href = 'HMIS-Med-Auto-Setup.exe?t=' + timestamp;
         }
-        if (btnBeta) {
-          btnBeta.href = 'beta.zip?t=' + timestamp;
-        }
-        if (btnUpdater) {
-          btnUpdater.href = 'update.bat?t=' + timestamp;
-          btnUpdater.addEventListener('click', async (e) => {
-            e.preventDefault();
-            try {
-              const res = await fetch('update.bat?t=' + Date.now(), { cache: 'no-store' });
-              if (res.ok) {
-                const text = await res.text();
-                const blob = new Blob([text], { type: 'application/x-bat' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'update.bat';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                setTimeout(() => URL.revokeObjectURL(url), 10000);
-                return;
-              }
-            } catch (_err) {}
-            window.location.href = 'update.bat?t=' + Date.now();
-          });
-        }
+
       })
       .catch(() => { });
   </script>

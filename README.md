@@ -1,43 +1,18 @@
-# 💊 HMIS Med Auto — Official Releases & Updates
+# HMIS Med Auto — Official Release
 
-> Public release distribution hub, live update metadata, and 1-click auto-updater packages for the **HMIS Med Auto** browser extension.
+The official Windows setup executable is the only release download. It installs the Chrome extension files and native messaging host per user; no administrator access is required. The installer is unsigned, so Windows may show its normal warning. Verify you downloaded it from the official release site.
 
----
+## Download and install
 
-## 📦 Download Packages
+1. Download [HMIS-Med-Auto-Setup.exe](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/HMIS-Med-Auto-Setup.exe).
+2. Run the installer. The default location is `%USERPROFILE%\Downloads\HMIS Med Auto`.
+3. Setup opens a new Chrome tab and uses the Chrome interface to enable Developer mode if needed, load the extension directory, and verify the extension card. Existing tabs remain open.
+4. If Chrome UI Automation cannot identify a control, setup reports the failed step and offers retry; see `%LOCALAPPDATA%\HMISMedAuto\chrome-install.log` for diagnostics.
 
-| Channel | Version | Direct Download | Auto-Updater Script |
-| :--- | :--- | :--- | :--- |
-| 🟢 **Stable** | `v2.0.42` | [⬇️ `extension.zip`](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/extension.zip) | [⚡ `update.bat`](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/update.bat) |
-| 🟡 **Beta** | `v2.0.42-beta` | [⬇️ `beta.zip`](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/beta.zip) | [⚡ `update.bat`](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/update.bat) |
+## Updates and removal
 
-- 🌐 **Web Update Portal (GitHub Pages)**: [https://testgcahm.github.io/ahm-hmis-med-auto-releases/](https://testgcahm.github.io/ahm-hmis-med-auto-releases/)
-- 📄 **Live Version Metadata**: [`version.json`](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/version.json)
+The extension checks for updates on its configured schedule. It does not update without confirmation: choose **Confirm Update** in the extension, after which the native host downloads the official setup and checks its published SHA-256 before applying the per-user update. The native host currently supports connectivity checks and confirmed updates; it does not transfer files.
 
----
+The installer can be removed through Windows Installed Apps / Programs and Features. It creates no shortcuts. The per-user setup uses Chrome UI Automation to load the extension from the configured install directory; automation modes require the installed `app.exe` native runtime to respond and are blocked if it is missing.
 
-## ⚡ 1-Click Update (Recommended)
-
-1. Download [`update.bat`](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/update.bat).
-2. Double-click to run **`update.bat`**.
-3. It automatically:
-   - Scans installed extensions across **Chrome, Edge, Brave, Vivaldi, and Opera**.
-   - Downloads the latest verified release package.
-   - Refreshes the files in your installation folder.
-   - Signals the extension to reload in memory instantly.
-
----
-
-## 🛠️ First-Time Manual Installation
-
-1. Download [`extension.zip`](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/extension.zip) (or [`beta.zip`](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/beta.zip)).
-2. Extract the archive into a permanent folder (e.g. `C:\Users\<user>\Documents\HMIS-Extension`).
-3. Open your browser to `chrome://extensions`.
-4. Enable **Developer mode** toggle in the top right corner.
-5. Click **Load unpacked** and select your extracted folder.
-
----
-
-## 📜 License
-
-Proprietary Release License. Copyright © 2026 HMIS Med Auto. All rights reserved. See [`LICENSE`](LICENSE) for details.
+The ZIP and batch-file releases have been retired. See [version.json](version.json) for release metadata.
