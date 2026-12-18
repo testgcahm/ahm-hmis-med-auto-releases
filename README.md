@@ -1,24 +1,18 @@
-# HMIS Med Auto — Windows Installer
+# HMIS Med Auto — Official Release
 
-This repository publishes the HMIS Med Auto Windows installer. The GitHub Pages site provides the installer, current version, and updated date.
+The official Windows setup executable is the only release download. It installs the Chrome extension files and native messaging host per user; no administrator access is required. The installer is unsigned, so Windows may show its normal warning. Verify you downloaded it from the official release site.
 
-## Install on Windows
+## Download and install
 
-1. Download `HMIS-Med-Auto-Setup.exe` from the [release page](https://testgcahm.github.io/ahm-hmis-med-auto-releases/).
-2. Run the installer and review its prompts. It installs per-user and is unsigned.
-3. In Chrome, open `chrome://extensions` and enable **Developer mode**.
-4. Choose **Load unpacked** and select the HMIS Med Auto extension directory available from your organization or its approved source. The extension must be loaded by the user in Chrome; the installer does not silently install or register it. This repository does not publish the unpacked extension directory.
+1. Download [HMIS-Med-Auto-Setup.exe](https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/HMIS-Med-Auto-Setup.exe).
+2. Run the installer. The default location is `%USERPROFILE%\Downloads\HMIS Med Auto`.
+3. Setup opens a new Chrome tab and uses the Chrome interface to enable Developer mode if needed, load the extension directory, and verify the extension card. Existing tabs remain open.
+4. If Chrome UI Automation cannot identify a control, setup reports the failed step and offers retry; see `%LOCALAPPDATA%\HMISMedAuto\chrome-install.log` for diagnostics.
 
-Windows may display a security warning because the installer is unsigned. Do not disable Windows security or bypass a warning. If you cannot verify or proceed with the installer, stop and contact your organization or the publisher.
+## Updates and removal
 
-## Updates and behavior
+The extension checks for updates on its configured schedule. It does not update without confirmation: choose **Confirm Update** in the extension, after which the native host downloads the official setup and checks its published SHA-256 before applying the per-user update. The native host currently supports connectivity checks and confirmed updates; it does not transfer files.
 
-To update the per-user native host, download and run the current installer yourself, reviewing its prompts. This repository does not distribute Chrome extension update files; obtain an updated unpacked extension directory from your organization or its approved source, follow their instructions, then use **Reload** at `chrome://extensions`.
+The installer can be removed through Windows Installed Apps / Programs and Features. It creates no shortcuts. The per-user setup uses Chrome UI Automation to load the extension from the configured install directory; automation modes require the installed `app.exe` native runtime to respond and are blocked if it is missing.
 
-The native host currently responds only to a ping and starts on demand. It does not transfer extension files or run hidden background startup tasks. Do not use elevated privileges unless your organization specifically requires and verifies that action.
-
-The current version and updated date are published in [`version.json`](version.json).
-
-## License
-
-Proprietary Release License. Copyright © 2026 HMIS Med Auto. All rights reserved. See [`LICENSE`](LICENSE) for details.
+The ZIP and batch-file releases have been retired. See [version.json](version.json) for release metadata.
