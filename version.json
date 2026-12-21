@@ -10,10 +10,10 @@
     "🔬 Investigations: Respect auto-confirm settings and report unconfirmed saves without automatically retrying.",
     "📶 Slow connections: Allow more time for HMIS tabs and investigation save confirmation."
   ],
-  "setupSha256": "f0df836a72e75cb95982db6689d295534da690c97642a1d02e4e301a5bc0592b",
+  "setupSha256": "51a0405556a8ae44092a7888b128ec88b89bd1d8d6020dddd98b169451563cdc",
   "links": {
     "setupExe": "https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/HMIS-Med-Auto-Setup.exe",
     "updatePackage": "https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/HMIS-Med-Auto-Update.bundle"
   },
-  "updatePackageSha256": "646171ab6e8c2833a816d0a4f331d9ba017c1d2c68486ee6513ca546b65e8324"
+  "updatePackageSha256": "87f6dd6d11cf806e255d6afc1043eee3d7543f6518e5439bba91a2cec84814a1"
 }
