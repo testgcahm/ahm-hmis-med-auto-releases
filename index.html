@@ -487,8 +487,6 @@
 
     <div class="footer-meta">
       <span>Released <time id="release-date"></time></span>
-      <span aria-hidden="true"> · </span>
-      <a id="download-mirror" href="https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/HMIS-Med-Auto-Setup.exe" target="_blank" rel="noopener">Mirror</a>
       <p id="download-status" role="status" aria-live="polite" style="margin-top:6px;"></p>
     </div>
 
@@ -542,7 +540,6 @@
     const installerTag = document.getElementById('tag-stable');
     const releaseBadge = document.getElementById('badge-version');
     const releaseDate = document.getElementById('release-date');
-    const mirrorLink = document.getElementById('download-mirror');
     const downloadStatus = document.getElementById('download-status');
     const fallbackInstaller = 'https://raw.githubusercontent.com/testgcahm/ahm-hmis-med-auto-releases/main/HMIS-Med-Auto-Setup.exe';
 
@@ -569,11 +566,6 @@
       }
       if (metadata?.releaseDate) releaseDate.textContent = metadata.releaseDate;
 
-      const remote = metadata?.links?.setupExe;
-      const isOfficialMirror = typeof remote === 'string' &&
-        remote === fallbackInstaller;
-      mirrorLink.href = withCacheBust(isOfficialMirror ? remote : fallbackInstaller);
-
       const localInstaller = withCacheBust('./HMIS-Med-Auto-Setup.exe');
       try {
         const check = await fetch(localInstaller, { method: 'HEAD', cache: 'no-store' });
@@ -581,16 +573,13 @@
         installerButton.href = localInstaller;
         installerButton.setAttribute('download', 'HMIS-Med-Auto-Setup.exe');
       } catch (_) {
-        installerButton.href = mirrorLink.href;
+        installerButton.href = withCacheBust(fallbackInstaller);
         installerButton.removeAttribute('download');
       }
     }
 
     installerButton.addEventListener('click', () => {
       downloadStatus.textContent = 'Starting download…';
-    });
-    mirrorLink.addEventListener('click', () => {
-      downloadStatus.textContent = 'Opening mirror…';
     });
     prepareDownload();
   </script>
